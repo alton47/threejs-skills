@@ -1,0 +1,33 @@
+name: watch-three
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - id: v
+        run: |
+          latest=$(npm view three version)
+          pinned=$(node -p "require('./package.json').devDependencies.three")
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "new=$([ "$latest" = "$pinned" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+      - if: steps.v.outputs.new == 'true'
+        env:
+          LATEST: ${{ steps.v.outputs.latest }}
+        run: |
+          title="three@$LATEST released: re-verify skills"
+          [ -n "$(gh issue list --state all --search "\"$title\" in:title" --json number -q '.[]')" ] && exit 0
+          npm ci && npm install --no-save "three@$LATEST" && npx playwright install --with-deps chromium
+          npm run verify > log.txt 2>&1 && status=PASSED || status=FAILED
+          { echo "Verify $status on $LATEST"; echo '```'; tail -40 log.txt; echo '```'; } > body.md
+          gh issue create --title "$title" --body-file body.md
