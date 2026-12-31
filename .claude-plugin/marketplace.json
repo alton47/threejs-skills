@@ -1,0 +1,5 @@
+{
+  "name": "alton47",
+  "owner": { "name": "Allan Alton" },
+  "plugins": [{ "name": "threejs-skills", "source": "./", "description": "Verified Three.js skills for coding agents" }]
+}
