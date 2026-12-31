@@ -9,5 +9,4 @@ In order of trust:
 5. API docs: https://threejs.org/docs/
 6. WebGPURenderer manual: https://threejs.org/manual/en/webgpurenderer
 7. TSL reference: https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language
-8. Forum: https://discourse.threejs.org
 9. R3F: https://r3f.docs.pmnd.rs
