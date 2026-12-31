@@ -98,7 +98,8 @@ flyControls.dragToLook = true;
 
 // REQUIRED in loop with delta
 function animate() {
-  const delta = clock.getDelta();
+  timer.update(); // const timer = new THREE.Timer();
+  const delta = timer.getDelta();
   flyControls.update(delta); // delta required
   renderer.render(scene, camera);
 }
@@ -128,7 +129,8 @@ document.addEventListener("keydown", (e) => (keys[e.code] = true));
 document.addEventListener("keyup", (e) => (keys[e.code] = false));
 
 function animate() {
-  const delta = clock.getDelta();
+  timer.update(); // const timer = new THREE.Timer();
+  const delta = timer.getDelta();
   if (controls.isLocked) {
     const speed = 5 * delta;
     if (keys["KeyW"]) controls.moveForward(speed);
@@ -145,11 +147,11 @@ function animate() {
 ```js
 // Simple procedural camera shake
 function shake(camera, intensity = 0.1, duration = 0.5) {
-  const startTime = clock.getElapsedTime();
+  const startTime = performance.now() / 1000;
   const originalPos = camera.position.clone();
 
   function applyShake() {
-    const elapsed = clock.getElapsedTime() - startTime;
+    const elapsed = performance.now() / 1000 - startTime;
     if (elapsed > duration) {
       camera.position.copy(originalPos);
       return;
@@ -180,5 +182,5 @@ helper.update();
 - OrthographicCamera resize: recalculate left/right/top/bottom — not just aspect
 - `PointerLockControls` wraps camera in a parent — add `controls.object` to scene, not the camera directly
 - `camera.lookAt()` is overridden by controls — don't mix manual lookAt with OrbitControls
-- FlyControls and PointerLockControls require `delta` in update — use `clock.getDelta()`
+- FlyControls and PointerLockControls require `delta` in update — call `timer.update()` then `timer.getDelta()` (`THREE.Timer`)
 - Near/far range: keep ratio `far/near` below 10,000 to avoid z-fighting. Near=0.01, Far=100 is better than Near=0.001, Far=10000

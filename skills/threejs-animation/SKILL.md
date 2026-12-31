@@ -12,7 +12,7 @@ const { scene: model, animations } = await loader.loadAsync("/model.glb");
 scene.add(model);
 
 const mixer = new THREE.AnimationMixer(model);
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 // Play a clip
 const clip = THREE.AnimationClip.findByName(animations, "walk");
@@ -41,7 +41,8 @@ mixer.addEventListener("finished", (e) => {
 // Update in loop — required
 function animate() {
   requestAnimationFrame(animate);
-  mixer.update(clock.getDelta());
+  timer.update();
+  mixer.update(timer.getDelta());
   renderer.render(scene, camera);
 }
 ```

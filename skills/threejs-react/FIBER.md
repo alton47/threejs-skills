@@ -18,8 +18,8 @@
 <Canvas
   camera={{ position: [0, 2, 5], fov: 75, near: 0.1, far: 1000 }}
   orthographic           // switch to OrthographicCamera
-  shadows                // enable shadow maps (PCFSoftShadowMap)
-  shadows="soft"         // shorthand for PCFSoftShadowMap
+  shadows                // enable shadow maps
+  shadows="percentage"   // PCFShadowMap
   shadows="variance"     // VSMShadowMap
   dpr={[1, 2]}           // pixel ratio range [min, max]
   frameloop="demand"     // only render when state changes (great for static scenes)

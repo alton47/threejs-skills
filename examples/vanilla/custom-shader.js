@@ -85,10 +85,11 @@ window.addEventListener("resize", () => {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 });
 
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 function animate() {
   requestAnimationFrame(animate);
-  waveMaterial.uniforms.uTime.value = clock.getElapsedTime();
+  timer.update();
+  waveMaterial.uniforms.uTime.value = timer.getElapsed();
   controls.update();
   renderer.render(scene, camera);
 }

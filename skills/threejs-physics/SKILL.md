@@ -45,11 +45,12 @@ scene.add(boxMesh);
 // 5. Render loop — step world, sync visuals
 const fixedTimeStep = 1 / 60;
 const maxSubSteps = 3;
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 function animate() {
   requestAnimationFrame(animate);
-  const delta = clock.getDelta();
+  timer.update();
+  const delta = timer.getDelta();
   world.step(fixedTimeStep, delta, maxSubSteps);
 
   // Sync mesh to body

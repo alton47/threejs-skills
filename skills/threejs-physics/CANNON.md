@@ -253,11 +253,12 @@ if (keys["Space"] && onGround) {
 ```js
 const fixedTimeStep = 1 / 60;
 const maxSubSteps = 3;
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 function animate() {
   requestAnimationFrame(animate);
-  const delta = Math.min(clock.getDelta(), 0.1); // cap delta to avoid spiral of death
+  timer.update();
+  const delta = Math.min(timer.getDelta(), 0.1); // cap delta to avoid spiral of death
   world.step(fixedTimeStep, delta, maxSubSteps);
 
   // Sync all Three.js meshes to physics bodies

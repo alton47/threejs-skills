@@ -7,14 +7,14 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 // ─── Renderer ────────────────────────────────────────────────────────────────
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -71,7 +71,7 @@ async function init() {
   pmrem.compileEquirectangularShader();
 
   // Uncomment to use HDRI:
-  // const hdr = await new RGBELoader(manager).loadAsync('/env/studio.hdr');
+  // const hdr = await new HDRLoader(manager).loadAsync('/env/studio.hdr');
   // const envMap = pmrem.fromEquirectangular(hdr).texture;
   // scene.background = envMap;
   // scene.environment = envMap;
@@ -117,10 +117,11 @@ async function init() {
   }
 
   // ─── Loop ──────────────────────────────────────────────────────────────────
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
   function animate() {
     requestAnimationFrame(animate);
-    const delta = clock.getDelta();
+    timer.update();
+    const delta = timer.getDelta();
     mixer?.update(delta);
     controls.update();
     renderer.render(scene, camera);

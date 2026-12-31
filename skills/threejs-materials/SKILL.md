@@ -83,13 +83,13 @@ texture.generateMipmaps = true; // default true
 ## Environment Map
 
 ```js
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { PMREMGenerator } from "three";
 
 const pmrem = new PMREMGenerator(renderer);
 pmrem.compileEquirectangularShader();
 
-new RGBELoader().load("/env/studio.hdr", (hdr) => {
+new HDRLoader().load("/env/studio.hdr", (hdr) => {
   const envMap = pmrem.fromEquirectangular(hdr).texture;
   scene.background = envMap;
   scene.environment = envMap; // applies to ALL PBR materials

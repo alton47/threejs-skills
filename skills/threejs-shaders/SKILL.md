@@ -48,7 +48,8 @@ const mat = new THREE.ShaderMaterial({
 // Update uniforms in render loop
 function animate() {
   requestAnimationFrame(animate);
-  mat.uniforms.uTime.value = clock.getElapsedTime();
+  timer.update(); // const timer = new THREE.Timer();
+  mat.uniforms.uTime.value = timer.getElapsed();
   renderer.render(scene, camera);
 }
 ```
@@ -170,7 +171,8 @@ mat.onBeforeCompile = (shader) => {
 
 // Update in loop:
 if (mat.userData.shader) {
-  mat.userData.shader.uniforms.uTime.value = clock.getElapsedTime();
+  timer.update(); // const timer = new THREE.Timer();
+  mat.userData.shader.uniforms.uTime.value = timer.getElapsed();
 }
 ```
 
