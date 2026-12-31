@@ -1,0 +1,41 @@
+{
+  "three": "0.188.0",
+  "cases": [
+    {
+      "name": "instancing",
+      "pass": true
+    },
+    {
+      "name": "webgl-core",
+      "pass": true
+    },
+    {
+      "name": "webgl-glsl",
+      "pass": true
+    },
+    {
+      "name": "webgpu-bloom",
+      "pass": true
+    },
+    {
+      "name": "webgpu-tsl",
+      "pass": true
+    },
+    {
+      "name": "breaking:soft-shadows",
+      "pass": true
+    },
+    {
+      "name": "breaking:clock",
+      "pass": true
+    },
+    {
+      "name": "breaking:matrix3-scale",
+      "pass": true
+    },
+    {
+      "name": "breaking:light-probe",
+      "pass": true
+    }
+  ]
+}

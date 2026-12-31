@@ -1,0 +1,13 @@
+{
+  "name": "threejs-skills",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "receipts": "node scripts/receipts.mjs",
+    "verify": "npm run lint && npm run receipts"
+  },
+  "devDependencies": { "three": "0.188.0", "playwright": "1.63.0", "yaml": "2.8.1" }
+}
