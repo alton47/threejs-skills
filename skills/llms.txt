@@ -2,6 +2,10 @@
 # Format: skill-name | summary | trigger keywords
 # This file helps AI agents discover which skill is relevant for a given task.
 
+threejs | Router: start here, version check, removed APIs, sources | three.js, threejs
+
+threejs-webgpu | WebGPU, TSL, GLSL to TSL porting | WebGPU, TSL, NodeMaterial, RenderPipeline
+
 threejs-core | Sets up Three.js renderer, WebGL context, scene, camera, and animation loop | three.js, threejs, WebGL, 3D scene, renderer, render loop, requestAnimationFrame, scene setup, canvas, WebGLRenderer
 
 threejs-geometry | Creates and manipulates geometry — primitives, BufferGeometry, custom vertices, normals, UVs | geometry, BufferGeometry, BoxGeometry, SphereGeometry, vertices, normals, UVs, mesh topology, custom shape, indexed geometry
