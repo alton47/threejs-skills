@@ -46,9 +46,6 @@ window.addEventListener("resize", () => {
 ## Available Passes
 
 ```js
-import { SSAOPass } from "three/addons/postprocessing/SSAOPass.js";
-import { SAOPass } from "three/addons/postprocessing/SAOPass.js";
-import { SSRPass } from "three/addons/postprocessing/SSRPass.js";
 import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { FilmPass } from "three/addons/postprocessing/FilmPass.js";
 import { GlitchPass } from "three/addons/postprocessing/GlitchPass.js";
@@ -60,20 +57,9 @@ import { FXAAShader } from "three/addons/shaders/FXAAShader.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 ```
 
-## SSAO
+## Ambient occlusion and reflections
 
-```js
-const ssaoPass = new SSAOPass(
-  scene,
-  camera,
-  window.innerWidth,
-  window.innerHeight,
-);
-ssaoPass.kernelRadius = 16;
-ssaoPass.minDistance = 0.005;
-ssaoPass.maxDistance = 0.1;
-composer.addPass(ssaoPass);
-```
+r188 ships no `SSAOPass`, `SAOPass` or `SSRPass`. Use the TSL nodes with `WebGPURenderer` (`three/addons/tsl/display/`: `GTAONode.js`, `SSAONode.js`, `SSRNode.js`), following the matching official example. See the `threejs-webgpu` skill.
 
 ## Selective Bloom (bloom without overexposing everything)
 
