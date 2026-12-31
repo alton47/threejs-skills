@@ -52,7 +52,7 @@ See [SHADOWS.md](SHADOWS.md) for complete shadow configuration.
 ```js
 // 1. Enable renderer shadows
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap; // recommended
+renderer.shadowMap.type = THREE.PCFShadowMap; // recommended
 
 // 2. Light must castShadow
 dir.castShadow = true;
@@ -84,12 +84,12 @@ scene.add(helper);
 ## HDRI Environment Lighting
 
 ```js
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 pmrem.compileEquirectangularShader();
 
-new RGBELoader().load("/env/studio.hdr", (hdr) => {
+new HDRLoader().load("/env/studio.hdr", (hdr) => {
   const envMap = pmrem.fromEquirectangular(hdr).texture;
   scene.background = envMap; // visible background
   scene.environment = envMap; // applied to all PBR materials

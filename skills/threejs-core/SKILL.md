@@ -16,7 +16,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // cap at 2
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
 renderer.outputColorSpace = THREE.SRGBColorSpace; // r152+
@@ -85,8 +85,7 @@ renderer.toneMapping = THREE.NeutralToneMapping; // r165+ khronos neutral
 
 ```js
 renderer.shadowMap.type = THREE.BasicShadowMap; // fastest, aliased
-renderer.shadowMap.type = THREE.PCFShadowMap; // smoothed
-renderer.shadowMap.type = THREE.PCFSoftShadowMap; // recommended
+renderer.shadowMap.type = renderer.shadowMap.type = THREE.PCFShadowMap; // recommended
 renderer.shadowMap.type = THREE.VSMShadowMap; // variance, soft but bleeds
 ```
 
@@ -101,15 +100,16 @@ camera.updateProjectionMatrix();
 // No resize listener needed
 ```
 
-## Clock (delta time)
+## Timer (delta time)
 
 ```js
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 function animate() {
   requestAnimationFrame(animate);
-  const delta = clock.getDelta(); // seconds since last frame
-  const elapsed = clock.getElapsedTime(); // total time
+  timer.update();
+  const delta = timer.getDelta(); // seconds since last frame
+  const elapsed = timer.getElapsed(); // total time
   mesh.rotation.y += delta * 0.5; // frame-rate independent rotation
   renderer.render(scene, camera);
 }

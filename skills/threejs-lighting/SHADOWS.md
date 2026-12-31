@@ -19,7 +19,7 @@ Every shadow requires ALL of these:
 ```js
 // 1. Renderer
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 // 2. Light
 directionalLight.castShadow = true;

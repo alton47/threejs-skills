@@ -138,13 +138,13 @@ const textMesh = new THREE.Mesh(textGeo, mat);
 scene.add(textMesh);
 ```
 
-## RGBELoader (HDR / HDRI)
+## HDRLoader (HDR / HDRI)
 
 ```js
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 const pmrem = new THREE.PMREMGenerator(renderer);
-const hdr = await new RGBELoader().loadAsync("/env/studio.hdr");
+const hdr = await new HDRLoader().loadAsync("/env/studio.hdr");
 const envMap = pmrem.fromEquirectangular(hdr).texture;
 scene.environment = envMap;
 scene.background = envMap;

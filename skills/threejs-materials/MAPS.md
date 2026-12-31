@@ -97,9 +97,9 @@ const geo = new THREE.PlaneGeometry(10, 10, 256, 256); // 256x256 segments
 
 ```js
 // From HDRI (most realistic)
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 const pmrem = new THREE.PMREMGenerator(renderer);
-const hdr = await new RGBELoader().loadAsync("/env/studio.hdr");
+const hdr = await new HDRLoader().loadAsync("/env/studio.hdr");
 const envMap = pmrem.fromEquirectangular(hdr).texture;
 
 // Apply globally to all PBR materials

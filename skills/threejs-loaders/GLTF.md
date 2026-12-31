@@ -90,7 +90,8 @@ idleAction.fadeOut(0.5);
 walkAction.reset().fadeIn(0.5).play();
 
 // Update in loop
-mixer.update(clock.getDelta());
+timer.update(); // const timer = new THREE.Timer();
+mixer.update(timer.getDelta());
 ```
 
 ---
