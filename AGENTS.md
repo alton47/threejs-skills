@@ -9,7 +9,7 @@ This repo contains **AI Skills for Three.js** — structured markdown files that
 ## When Editing Skills
 
 - **Do not hallucinate APIs.** If you are unsure whether a method exists in Three.js, say so or omit it. Do not invent method names, parameter names, or class names.
-- **Pin to Three.js r160+ unless explicitly noted.** The Three.js API changes frequently. Always note the version if you reference something that changed.
+- **Target the version pinned in `package.json`.** The Three.js API changes frequently. Always note the version if you reference something that changed.
 - **Keep SKILL.md under 500 lines.** Move detailed reference to separate `.md` files in the same folder and link to them.
 - **Use forward slashes** in all file paths (`scripts/helper.py`, not `scripts\helper.py`).
 - **Prefer one recommended approach** over listing 5 equivalent options. Include an escape hatch if a secondary approach is commonly needed.
@@ -47,3 +47,9 @@ Before committing skill changes, test with:
 ## Contact
 
 Open an issue or PR if you spot a hallucinated API, outdated pattern, or missing skill domain.
+
+## Proof rules (override anything above)
+- Run `npm run verify` before every commit. The pinned version in `package.json` is the target.
+- New behavior claim: add a case in `receipts/cases/`. New removed API: add an entry in `receipts/breaking.js`.
+- Never hand-edit `skills/threejs/BREAKING.md` or `receipts/results.json`.
+- Quote every frontmatter `description`.

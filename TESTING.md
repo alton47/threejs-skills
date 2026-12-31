@@ -107,3 +107,7 @@ If a skill produces incorrect output:
 1. Open a GitHub Issue with label `hallucination` or `outdated`
 2. Include: the test prompt, the incorrect output, and the correct Three.js API
 3. Reference the Three.js docs version if relevant (e.g., "removed in r160")
+
+## Automated checks
+
+`npm run verify` runs the lint and browser receipts. It does not replace testing a skill with a real agent.
